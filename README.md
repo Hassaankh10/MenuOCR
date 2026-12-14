@@ -44,7 +44,13 @@ Requires Apple Silicon and macOS 13 or newer.
 
 ### Windows
 
-Download the Windows Setup EXE from [Releases](https://github.com/Hassaankh10/MenuOCR/releases), or extract the portable ZIP and open `MenuOCR.exe`.
+Install with WinGet:
+
+```powershell
+winget install --id Hassaankh10.MenuOCR --exact --source winget
+```
+
+Alternatively, download the Windows Setup EXE from [Releases](https://github.com/Hassaankh10/MenuOCR/releases) or extract the portable ZIP and open `MenuOCR.exe`.
 
 The installer includes Tesseract, English data and .NET, and installs the Microsoft Visual C++ x64 runtime if needed. Builds are unsigned. Requires Windows 10/11 x64. See [Windows instructions](Windows/README.md).
 
