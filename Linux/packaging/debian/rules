@@ -1,0 +1,12 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_auto_test:
+	python3 -c 'import ast, pathlib; ast.parse(pathlib.Path("Linux/menuocr.py").read_text())'
+	desktop-file-validate Linux/menuocr.desktop
+
+override_dh_auto_install:
+	install -Dm755 Linux/menuocr.py debian/menuocr/usr/bin/menuocr
+	install -Dm644 Linux/menuocr.desktop debian/menuocr/usr/share/applications/menuocr.desktop
+	install -Dm644 Assets/AppIcon.png debian/menuocr/usr/share/icons/hicolor/1024x1024/apps/menuocr.png

@@ -1,0 +1,18 @@
+Source: menuocr
+Section: graphics
+Priority: optional
+Maintainer: Muhammad Hassaan <m.hassaan10.mh10@gmail.com>
+Build-Depends: debhelper-compat (= 13), desktop-file-utils, python3
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/Hassaankh10/MenuOCR
+Vcs-Git: https://github.com/Hassaankh10/MenuOCR.git
+Vcs-Browser: https://github.com/Hassaankh10/MenuOCR
+
+Package: menuocr
+Architecture: all
+Depends: ${misc:Depends}, python3 (>= 3.10), python3-tk, python3-pil,
+ python3-pil.imagetk, python3-xlib, tesseract-ocr, tesseract-ocr-eng, zbar-tools
+Description: offline screenshot OCR and QR reader
+ MenuOCR extracts text and QR codes from images locally. Select a screen
+ region on X11 or open a screenshot file on either X11 or Wayland.

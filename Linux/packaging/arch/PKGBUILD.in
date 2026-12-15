@@ -1,0 +1,26 @@
+# Maintainer: Muhammad Hassaan
+pkgname=menuocr
+pkgver=1.0.1
+pkgrel=1
+pkgdesc='Offline screenshot OCR and QR reader'
+arch=('any')
+url='https://github.com/Hassaankh10/MenuOCR'
+license=('MIT')
+depends=('python' 'tk' 'python-pillow' 'python-xlib' 'tesseract' 'tesseract-data-eng' 'zbar')
+source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/linux-v${pkgver}/menuocr-${pkgver}.tar.gz")
+sha256sums=('@SHA256@')
+
+check() {
+  cd "menuocr-${pkgver}"
+  python -c 'import ast, pathlib; ast.parse(pathlib.Path("Linux/menuocr.py").read_text())'
+  python Linux/menuocr.py --help >/dev/null
+}
+
+package() {
+  cd "menuocr-${pkgver}"
+  install -Dm755 Linux/menuocr.py "${pkgdir}/usr/bin/menuocr"
+  install -Dm644 Linux/menuocr.desktop "${pkgdir}/usr/share/applications/menuocr.desktop"
+  install -Dm644 Assets/AppIcon.png "${pkgdir}/usr/share/icons/hicolor/1024x1024/apps/menuocr.png"
+  install -Dm644 Linux/README.md "${pkgdir}/usr/share/doc/menuocr/README.md"
+  install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/menuocr/LICENSE"
+}
