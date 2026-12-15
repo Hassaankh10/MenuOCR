@@ -56,11 +56,13 @@ The installer includes Tesseract, English data and .NET, and installs the Micros
 
 ### Linux
 
-Download the [.deb from the Linux release](https://github.com/Hassaankh10/MenuOCR/releases/tag/linux-v1.0.0), then run:
+Download the package for your distro from the [Linux release](https://github.com/Hassaankh10/MenuOCR/releases/tag/linux-v1.0.1):
 
-```sh
-sudo apt install ./menuocr_1.0.0_all.deb
-```
+- Ubuntu/Debian: `sudo apt install ./menuocr_1.0.1-1_all.deb`
+- Fedora 44: `sudo dnf install ./menuocr-1.0.1-1.fc44.noarch.rpm`
+- Arch: extract `menuocr-aur-1.0.1.tar.gz` and run `makepkg -si` as a normal user.
+
+These are direct downloads, not distro repository listings.
 
 Open **MenuOCR** to capture a region on X11 or read an image file. On Wayland, capture a screenshot with your desktop tools and open it in MenuOCR. See [Linux instructions](Linux/README.md).
 
