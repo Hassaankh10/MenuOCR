@@ -6,7 +6,7 @@ Select text on your screen. Copy it. Get back to what you were doing.
 
 [Install](#install) · [Features](#features) · [Privacy](#privacy) · [Build](#build-it-yourself) · [Releases](https://github.com/Hassaankh10/MenuOCR/releases)
 
-MenuOCR reads screenshots with local Tesseract OCR. It stays in your Mac’s menu bar or Windows system tray, ready when the words on screen aren’t selectable.
+MenuOCR reads screenshots with local Tesseract OCR. It stays in your Mac’s menu bar or Windows system tray. On Linux, use the desktop app or its X11 capture shortcut.
 
 ## Demo
 
@@ -53,6 +53,16 @@ winget install --id Hassaankh10.MenuOCR --exact --source winget
 Alternatively, download the Windows Setup EXE from [Releases](https://github.com/Hassaankh10/MenuOCR/releases) or extract the portable ZIP and open `MenuOCR.exe`.
 
 The installer includes Tesseract, English data and .NET, and installs the Microsoft Visual C++ x64 runtime if needed. Builds are unsigned. Requires Windows 10/11 x64. See [Windows instructions](Windows/README.md).
+
+### Linux
+
+Download the [.deb from the Linux release](https://github.com/Hassaankh10/MenuOCR/releases/tag/linux-v1.0.0), then run:
+
+```sh
+sudo apt install ./menuocr_1.0.0_all.deb
+```
+
+Open **MenuOCR** to capture a region on X11 or read an image file. On Wayland, capture a screenshot with your desktop tools and open it in MenuOCR. See [Linux instructions](Linux/README.md).
 
 ## Shortcuts
 
