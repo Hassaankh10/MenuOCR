@@ -1,0 +1,47 @@
+name: Linux build and release
+
+on:
+  pull_request:
+    paths: ['Linux/**', '.github/workflows/linux.yml']
+  push:
+    branches: [main]
+    paths: ['Linux/**', '.github/workflows/linux.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linux-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Build the Debian package
+        run: bash Linux/build.sh
+      - name: Install and test the exact package
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ./dist/linux/menuocr_1.0.0_all.deb xvfb xauth fonts-dejavu-core desktop-file-utils
+          desktop-file-validate /usr/share/applications/menuocr.desktop
+          xvfb-run -a -s '-screen 0 1280x800x24' python3 Linux/smoke.py /usr/bin/menuocr
+      - name: Publish Linux release without replacing the macOS latest release
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=linux-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Linux release already exists; leaving it unchanged."
+            exit 0
+          fi
+          gh release create "$tag" dist/linux/menuocr_1.0.0_all.deb dist/linux/SHA256SUMS \
+            --target "$GITHUB_SHA" --title "MenuOCR for Linux 1.0.0" \
+            --latest=false --notes-file Linux/RELEASE-NOTES.md

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=MenuOCR
+Comment=Copy text and QR codes from screenshots locally
+Exec=menuocr
+Icon=menuocr
+Terminal=false
+Type=Application
+Categories=Utility;
+StartupWMClass=MenuOCR
