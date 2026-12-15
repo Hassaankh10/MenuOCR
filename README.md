@@ -12,7 +12,7 @@ MenuOCR reads screenshots with local Tesseract OCR. It stays in your Mac’s men
 
 [![Watch MenuOCR capture and copy text](docs/demo-preview.png)](https://github.com/Hassaankh10/MenuOCR/blob/main/docs/MenuOCR-showcase.mp4)
 
-[Watch the 10-second demo](https://github.com/Hassaankh10/MenuOCR/blob/main/docs/MenuOCR-showcase.mp4): select a region, see the clipboard confirmation, then paste.
+[Watch the 25-second demo](https://github.com/Hassaankh10/MenuOCR/blob/main/docs/MenuOCR-showcase.mp4): select, copy, and paste text, then see how to install MenuOCR on macOS or Windows. The demo has captions and no audio.
 
 ## Features
 
