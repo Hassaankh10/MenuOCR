@@ -8,6 +8,7 @@ swift build --build-system native --sdk "$SDK" ${SWIFT_BUILD_FLAGS:-} -c release
 APP="$PWD/dist/MenuOCR.app"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp Assets/AppIcon.icns "$APP/Contents/Resources/MenuOCR.icns"
+cp LICENSE "$APP/Contents/Resources/LICENSE.txt"
 cp .build/arm64-apple-macosx/release/MenuOCR "$APP/Contents/MacOS/MenuOCR.new"
 mv -f "$APP/Contents/MacOS/MenuOCR.new" "$APP/Contents/MacOS/MenuOCR"
 ./bundle-ocr.sh "$APP/Contents/Resources/OCR"

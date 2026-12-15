@@ -16,6 +16,7 @@
   <ItemGroup>
     <PackageReference Include="ZXing.Net" Version="0.16.11" />
     <PackageReference Include="Tesseract" Version="5.2.0" />
+    <Content Include="..\..\LICENSE" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="Licenses/*.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <EmbeddedResource Include="Assets\MenuOCR.ico" LogicalName="MenuOCR.Icon" />
     <Content Include="tessdata\*.traineddata" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />

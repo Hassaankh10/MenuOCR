@@ -112,3 +112,7 @@ brew uninstall --cask hassaankh10/menuocr/menuocr
 For a direct macOS install, quit MenuOCR and move it to Trash. On Windows, uninstall through Settings → Apps.
 
 Report problems or suggest changes through [GitHub Issues](https://github.com/Hassaankh10/MenuOCR/issues).
+
+## License
+
+The original MenuOCR source code for macOS, Windows, and Linux and its shared application icon (`Assets/AppIcon.png`, `Assets/AppIcon.icns`, `Windows/App/Assets/MenuOCR.ico`) are released under the [MIT License](LICENSE). Third-party code, bundled dependencies, and OCR models retain their own licenses. See the notices shipped with each build and [Windows third-party notices](Windows/THIRD-PARTY-NOTICES.md).
